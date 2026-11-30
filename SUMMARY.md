@@ -57,6 +57,75 @@ EDA covers:
 
 Categorical analysis includes both category counts and subscription rate.
 
+= Categorical Feature Distribution
+
+- `job` is dominated by **admin., blue-collar, and technician** customers, while categories such as student, retired, and unemployed have relatively smaller sample sizes.
+- `marital` is heavily dominated by **married** customers, followed by single and divorced customers.
+- `education` is mainly represented by **university.degree, high.school, and basic education** categories.
+- `default` is highly imbalanced, with almost all observations having `default = no`; the `yes` category contains only 3 observations.
+- `housing` is relatively balanced between `yes` and `no`, while `loan` is dominated by `no`.
+- `contact` is dominated by **cellular** contacts.
+- `poutcome` is highly imbalanced, with **nonexistent** being the dominant category.
+
+= Subscription Rate Analysis
+
+The categorical variables show substantial differences in subscription rates:
+
+- `poutcome` has the strongest separation: **success = 65.11%**, compared with **failure = 14.23%** and **nonexistent = 8.83%**.
+- `month` also shows substantial variation, with **March (50.55%), December (48.90%), September (44.91%), and October (43.87%)** having much higher subscription rates than the remaining months.
+- `job` shows meaningful variation, with **student (31.43%) and retired (25.23%)** having relatively high subscription rates, while **blue-collar (6.89%), services (8.14%), and entrepreneur (8.52%)** have lower rates.
+- `contact` shows a clear difference between **cellular (14.74%)** and **telephone (5.23%)**.
+- `day_of_week` has relatively small differences, ranging from **9.95% to 12.12%**.
+- `housing` and `loan` show relatively small differences in subscription rates.
+
+
+= Correlation Analysis
+
+The correlation analysis shows strong relationships among several macroeconomic variables:
+
+- `emp.var.rate` and `euribor3m`: **0.97**
+- `euribor3m` and `nr.employed`: **0.95**
+- `emp.var.rate` and `nr.employed`: **0.91**
+- `emp.var.rate` and `cons.price.idx`: **0.78**
+
+There is also a notable negative relationship between `pdays` and `previous` (**-0.59**).
+
+These correlations indicate that the macroeconomic variables contain considerable overlapping information. However, high correlation alone does not require immediate removal of variables. Their predictive contribution, model type, and stability should be considered before feature elimination.
+
+= Outlier Analysis
+
+The IQR analysis identified apparent outliers in:
+
+- `age`: **1.14%**
+- `campaign`: **5.84%**
+- `pdays`: **3.68%**
+- `previous`: **13.66%**
+- `cons.conf.idx`: **1.09%**
+
+However, these should **not automatically be removed**.
+
+In particular:
+
+- `pdays = 999` represents customers who were not previously contacted and is a meaningful dataset-specific value rather than a conventional outlier.
+- `previous` is heavily concentrated at zero because many customers had no previous contacts; therefore, the IQR method flags many observations even though they are legitimate.
+- Higher values of `campaign` can represent customers contacted multiple times and may contain useful predictive information.
+- The detected `age` and `cons.conf.idx` outliers are relatively limited and should be retained unless further investigation identifies data-quality issues.
+- The macroeconomic variables show no substantial IQR-based outlier problem.
+
+Therefore, no blanket outlier removal is recommended.
+
+= Overall EDA Findings
+
+Overall, the dataset is characterized by:
+
+1. **Class imbalance**, with subscription being the minority outcome.
+2. Strong differences in subscription behaviour across variables such as `poutcome`, `month`, `contact`, and `job`.
+3. Strong correlation among several macroeconomic variables, indicating potential redundancy.
+4. Several apparent numerical outliers that are actually meaningful dataset values or skewed distributions.
+5. Highly imbalanced categories such as `default = yes` and `poutcome = success`, which require careful interpretation due to sample-size differences.
+
+The EDA therefore suggests that **feature selection, leakage assessment, appropriate preprocessing, and model-based validation** should follow before making final decisions about category merging or feature removal.
+
 ## 5. Macroeconomic Features
 
 | Feature | Description |
