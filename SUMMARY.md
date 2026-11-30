@@ -25,19 +25,19 @@ Other variables should be assessed according to whether they would have been ava
 ## 3. Project Workflow
 
 ```text
-01_eda.ipynb
+eda.ipynb
       ↓
-02_preprocessing.ipynb
+preprocessing
       ↓
-03_baseline_models.ipynb
+baseline_models
       ↓
-04_fine_tuning.ipynb
+fine_tuning
       ↓
-05_campaign_targeting.ipynb
+campaign_targeting
       ↓
-06_final_evaluation.ipynb
+final_evaluation
       ↓
-07_recommendations.ipynb
+recommendations
 ```
 
 ## 4. Exploratory Data Analysis
