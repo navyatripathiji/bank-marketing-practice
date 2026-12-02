@@ -479,10 +479,15 @@ Integer parameters use discrete search. Learning rate and regularization paramet
 
 X_train
    │
+   
    ├── Fold 1
+   
    ├── Fold 2
+   
    ├── Fold 3
+   
    ├── Fold 4
+   
    └── Fold 5
 
 For each iteration:
@@ -493,7 +498,9 @@ For each iteration:
 This is repeated five times, with each fold serving as the held-out fold once.
 
 Iteration 1:  Folds 1–4 → Train | Fold 5 → Evaluate
+
 Iteration 2:  Folds 1–3,5 → Train | Fold 4 → Evaluate
+
 Iteration 3:  Folds 1–3,5 → Train | Fold 2 → Evaluate
 ...
 
