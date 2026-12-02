@@ -477,6 +477,28 @@ Integer parameters use discrete search. Learning rate and regularization paramet
 
 ## 18. Optuna Diagnostics
 
+X_train
+   │
+   ├── Fold 1
+   ├── Fold 2
+   ├── Fold 3
+   ├── Fold 4
+   └── Fold 5
+
+For each iteration:
+
+4 folds → Train the model
+1 fold  → Evaluate the model
+
+This is repeated five times, with each fold serving as the held-out fold once.
+
+Iteration 1:  Folds 1–4 → Train | Fold 5 → Evaluate
+Iteration 2:  Folds 1–3,5 → Train | Fold 4 → Evaluate
+Iteration 3:  Folds 1–3,5 → Train | Fold 2 → Evaluate
+...
+
+
+
 The tuning process records:
 
 - Trial number
@@ -484,8 +506,8 @@ The tuning process records:
 - Best CV ROC-AUC
 - Best trial
 - Hyperparameters
-- Train ROC-AUC
-- CV ROC-AUC
+- Train ROC-AUC: For each fold, the model is trained on approximately 80% of X_train. The Train ROC-AUC measures the model's performance on that same data used to fit it.
+- CV ROC-AUC: For each fold, the model is evaluated on the approximately 20% of X_train that was not used to train that particular fold's model.
 - Train KS
 - CV KS
 - AUC gap
