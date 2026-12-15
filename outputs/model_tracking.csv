@@ -21,5 +21,5 @@ colsample_bytree: 0.7581702449668238
 gamma: 0.0
 reg_alpha: 0.18653201585743667
 reg_lambda: 0.13636788289415255",,,,,
-XGBoost_V3_tuned,v3,"Removed marital, age, loan, housing",0.8141,0.5227,0.4784,0.658,0.8362
-XGBoost_V4_tuned,v4,"Removed marital, age, loan, housing, default, campaign",0.8148,0.5217,0.467,0.6566,0.8391
+XGBoost_V3_tuned,v3,"Removed marital, age, loan, housing; added features quarter, pdays_flag, previous_flag",0.8141,0.5227,0.4784,0.658,0.8362
+XGBoost_V4_tuned,v4,"Removed marital, age, loan, housing, default, campaign; added features quarter, pdays_flag, previous_flag",0.8148,0.5217,0.467,0.6566,0.8391
